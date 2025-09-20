@@ -1,103 +1,128 @@
-import Image from "next/image";
+"use client";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="min-h-screen bg-gradient-to-b from-pink-50 via-white to-pink-100 text-gray-800 font-sans">
+      {/* Navbar */}
+      <header className="flex justify-between items-center px-10 py-6 bg-white shadow-md sticky top-0 z-50">
+        <h1 className="text-3xl font-extrabold tracking-wide text-pink-600">
+          Dressify
+        </h1>
+        <nav className="flex gap-8 text-lg font-medium">
+          <a href="#home" className="hover:text-pink-500">Home</a>
+          <a href="#collection" className="hover:text-pink-500">Collection</a>
+          <a href="#trending" className="hover:text-pink-500">Trending</a>
+          <a href="#about" className="hover:text-pink-500">About</a>
+          <a href="#contact" className="hover:text-pink-500">Contact</a>
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Hero Section */}
+      <section
+        id="home"
+        className="flex flex-col md:flex-row items-center justify-between px-10 py-20 bg-gradient-to-r from-pink-200 via-pink-100 to-white"
+      >
+        <div className="max-w-xl">
+          <h2 className="text-5xl md:text-6xl font-extrabold leading-tight text-gray-900 mb-6">
+            Find Your Perfect <span className="text-pink-600">Style</span>
+          </h2>
+          <p className="text-lg text-gray-600 mb-8">
+            Discover the latest trends in women’s and men’s fashion. Shop
+            dresses, casual wear, party outfits, and much more—all at one place.
+          </p>
+          <button className="px-8 py-3 bg-pink-600 text-white rounded-full font-semibold text-lg shadow-lg hover:bg-pink-500 transition">
+            Shop Now
+          </button>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+        <div className="mt-10 md:mt-0">
+          <img
+            src="/hero-dress.jpg"
+            alt="Fashion Model"
+            className="rounded-2xl shadow-lg w-[400px] md:w-[500px]"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
+        </div>
+      </section>
+
+      {/* Featured Collection */}
+      <section id="collection" className="px-10 py-20 bg-white">
+        <h3 className="text-4xl font-bold text-center mb-12 text-gray-900">
+          Featured Collection
+        </h3>
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-10">
+          <div className="bg-pink-50 p-6 rounded-xl shadow hover:shadow-lg">
+            <img src="/dress1.jpg" alt="Dress 1" className="rounded-lg mb-4" />
+            <h4 className="text-xl font-semibold">Summer Floral Dress</h4>
+            <p className="text-gray-600">PKR 3,500</p>
+          </div>
+          <div className="bg-pink-50 p-6 rounded-xl shadow hover:shadow-lg">
+            <img src="/dress2.jpg" alt="Dress 2" className="rounded-lg mb-4" />
+            <h4 className="text-xl font-semibold">Elegant Evening Gown</h4>
+            <p className="text-gray-600">PKR 7,800</p>
+          </div>
+          <div className="bg-pink-50 p-6 rounded-xl shadow hover:shadow-lg">
+            <img src="/dress3.jpg" alt="Dress 3" className="rounded-lg mb-4" />
+            <h4 className="text-xl font-semibold">Casual Denim Dress</h4>
+            <p className="text-gray-600">PKR 4,200</p>
+          </div>
+          <div className="bg-pink-50 p-6 rounded-xl shadow hover:shadow-lg">
+            <img src="/dress4.jpg" alt="Dress 4" className="rounded-lg mb-4" />
+            <h4 className="text-xl font-semibold">Classic Black Dress</h4>
+            <p className="text-gray-600">PKR 6,000</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Trending Section */}
+      <section id="trending" className="px-10 py-20 bg-gradient-to-r from-pink-100 via-white to-pink-50">
+        <h3 className="text-4xl font-bold text-center mb-12 text-gray-900">
+          Trending Now
+        </h3>
+        <div className="grid md:grid-cols-2 gap-10">
+          <div className="flex flex-col justify-center">
+            <h4 className="text-3xl font-bold mb-4 text-pink-700">
+              Autumn Collection 2025
+            </h4>
+            <p className="text-gray-700 mb-6">
+              Refresh your wardrobe with cozy sweaters, stylish jackets, and
+              bold colors perfect for this season. Get the hottest looks
+              straight from the runway to your wardrobe.
+            </p>
+            <button className="px-6 py-3 bg-pink-600 text-white rounded-full font-semibold hover:bg-pink-500 transition w-fit">
+              Explore Collection
+            </button>
+          </div>
+          <img
+            src="/trending-dress.jpg"
+            alt="Trending Fashion"
+            className="rounded-2xl shadow-lg"
           />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        </div>
+      </section>
+
+      {/* About Us */}
+      <section id="about" className="px-10 py-20 bg-white text-center">
+        <h3 className="text-4xl font-bold mb-8 text-gray-900">About Us</h3>
+        <p className="max-w-3xl mx-auto text-lg text-gray-700">
+          At <span className="font-semibold text-pink-600">Dressify</span>, we
+          believe fashion is not just clothing—it’s a lifestyle. Our mission is
+          to provide trendy, affordable, and premium quality outfits for every
+          occasion. From casual wear to luxury dresses, we bring the best for
+          you.
+        </p>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="px-10 py-20 bg-gradient-to-r from-pink-200 to-pink-100 text-center">
+        <h3 className="text-4xl font-bold mb-8 text-gray-900">Contact Us</h3>
+        <p className="mb-4">📍 Lahore, Pakistan</p>
+        <p className="mb-4">📧 support@dressify.com</p>
+        <p>📞 +92 300 9876543</p>
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-6 bg-gray-900 text-gray-400">
+        © 2025 Dressify. All Rights Reserved.
       </footer>
-    </div>
+    </main>
   );
 }
